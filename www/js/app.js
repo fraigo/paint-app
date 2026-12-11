@@ -331,10 +331,7 @@ function pointerStart(x,y){
     }
     x0 = tx;
     y0 = ty;
-    toolbar.style.opacity = 0.3;
-    toolbar.style.pointerEvents = "none";
-    canvas2.style.opacity = 0.3;
-    canvas2.style.pointerEvents = "none";
+    hideTools();
     if (stamp !='circle'){
         drawStamp(tx,ty);
     }else{
@@ -373,10 +370,7 @@ function pointerEnd(x,y){
     x0 = -1;
     y0 = -1;
     endLine();
-    toolbar.style.opacity = 1;
-    toolbar.style.pointerEvents = "auto";
-    canvas2.style.opacity = 1;
-    canvas2.style.pointerEvents = "auto";
+    showTools();
 }
 
 
@@ -558,7 +552,7 @@ function drawStamp(x,y){
 function reDraw(dt){
     var start = new Date().getTime();
     isPlaying = true;
-    toolbar.style.opacity = 0.5;
+    hideTools();
     if (typeof(dt)=="undefined"){
         dt = 0;
     }
@@ -598,15 +592,30 @@ function reDraw(dt){
         setTimeout(function(){ 
             log=dlog;
             isPlaying = false;
+            showTools();
         } ,t);    
     }else{
         setTimeout(function(){
             console.log("reDraw time", end - start, log.length);
-            toolbar.style.opacity = 1;
+            showTools();
             log=dlog;
             isPlaying = false;
         },20);
     }
+}
+
+function hideTools(){
+    toolbar.style.opacity = 0.2;
+    toolbar.style.pointerEvents = "none";
+    canvas2.style.opacity = 0.2;
+    canvas2.style.pointerEvents = "none";
+}
+
+function showTools(){
+    toolbar.style.opacity = 1;
+    toolbar.style.pointerEvents = "auto";
+    canvas2.style.opacity = 1;
+    canvas2.style.pointerEvents = "auto";
 }
 
 function fillRoundedRect(x, y, w, h, r){
