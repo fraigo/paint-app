@@ -226,6 +226,7 @@ function drawToolbar(){
             },500);
         }
         div.addEventListener('mousedown', listener);
+        div.addEventListener('touchstart', listener);
         toolbar.appendChild(div);
         tool.div = div;
     }
@@ -330,6 +331,10 @@ function pointerStart(x,y){
     }
     x0 = tx;
     y0 = ty;
+    toolbar.style.opacity = 0.3;
+    toolbar.style.pointerEvents = "none";
+    canvas2.style.opacity = 0.3;
+    canvas2.style.pointerEvents = "none";
     if (stamp !='circle'){
         drawStamp(tx,ty);
     }else{
@@ -368,6 +373,10 @@ function pointerEnd(x,y){
     x0 = -1;
     y0 = -1;
     endLine();
+    toolbar.style.opacity = 1;
+    toolbar.style.pointerEvents = "auto";
+    canvas2.style.opacity = 1;
+    canvas2.style.pointerEvents = "auto";
 }
 
 
@@ -513,7 +522,6 @@ function setRadius(rad){
 
 function unDo(){
     var last=log.pop();
-    //console.log("undo",last);
     while (last && last[0][0]!='drawPoint' && last[0][0]!='drawStamp'){
         last=log.pop();
         console.log("undo",last);
@@ -548,7 +556,9 @@ function drawStamp(x,y){
 
 
 function reDraw(dt){
+    var start = new Date().getTime();
     isPlaying = true;
+    toolbar.style.opacity = 0.5;
     if (typeof(dt)=="undefined"){
         dt = 0;
     }
@@ -558,7 +568,9 @@ function reDraw(dt){
     if (dt>0){
         t=100;
     }
+    console.log("reDraw",dt,dlog.length);
     for(var index in dlog){
+        console.log("reDraw",index);
         var log1=dlog[index];
         if (dt>0){
             t+=10;
@@ -578,6 +590,7 @@ function reDraw(dt){
             break;
         }
     }
+    var end = new Date().getTime();
     if (dt>0){
         t+=100;
     }
@@ -587,8 +600,12 @@ function reDraw(dt){
             isPlaying = false;
         } ,t);    
     }else{
-        log=dlog;
-        isPlaying = false;
+        setTimeout(function(){
+            console.log("reDraw time", end - start, log.length);
+            toolbar.style.opacity = 1;
+            log=dlog;
+            isPlaying = false;
+        },20);
     }
 }
 
